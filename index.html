@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4: MySQL Installation & Setup Assistant</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #00758f;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --orange: #f29111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 32px 16px;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      background: linear-gradient(135deg, #38bdf8, #f29111);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    header p { color: var(--text-muted); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--card-bg); }
+    .tab-btn.active { color: white; background: var(--primary); }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .panel.active { display: block; }
+
+    .os-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn.active, .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .code-box {
+      background: #030712;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .error-card {
+      background: #0f172a;
+      border-left: 4px solid var(--danger);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .error-title {
+      color: #f87171;
+      font-family: monospace;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .fix-text {
+      color: #a7f3d0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Day 4: MySQL Installation & Setup Assistant</h1>
+      <p>Cross-Platform Setup Guide, Interactive Config Generator (my.cnf / my.ini), and Error Troubleshooter</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(event, 'os-guide')">OS Installation Guide</button>
+      <button class="tab-btn" onclick="switchTab(event, 'config-gen')">my.cnf / my.ini Generator</button>
+      <button class="tab-btn" onclick="switchTab(event, 'troubleshoot')">Setup Error Troubleshooter</button>
+    </div>
+
+    <!-- TAB 1: OS GUIDE -->
+    <section id="os-guide" class="panel active">
+      <h2>Step-by-Step Platform Setup</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Select your target environment to view installation, PATH configuration, and service management commands.
+      </p>
+
+      <div class="os-grid">
+        <button class="btn active" onclick="showOS(event, 'windows')">🪟 Windows 10/11</button>
+        <button class="btn" onclick="showOS(event, 'macos')">🍎 macOS (Homebrew)</button>
+        <button class="btn" onclick="showOS(event, 'linux')">🐧 Ubuntu / Debian Linux</button>
+        <button class="btn" onclick="showOS(event, 'docker')">🐳 Docker Container</button>
+      </div>
+
+      <div id="osSteps" class="code-box"></div>
+    </section>
+
+    <!-- TAB 2: CONFIG GENERATOR -->
+    <section id="config-gen" class="panel">
+      <h2>Interactive my.ini / my.cnf Configurator</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Customize your server settings below to generate a clean, production-safe MySQL 8 configuration block.
+      </p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cfgPort">TCP Port</label>
+          <input type="number" id="cfgPort" value="3306" oninput="updateConfig()" />
+        </div>
+        <div class="form-group">
+          <label for="cfgBind">Bind Address</label>
+          <select id="cfgBind" onchange="updateConfig()">
+            <option value="127.0.0.1">127.0.0.1 (Localhost only - Secure)</option>
+            <option value="0.0.0.0">0.0.0.0 (Allow Remote LAN connections)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cfgPool">InnoDB Buffer Pool Size</label>
+          <select id="cfgPool" onchange="updateConfig()">
+            <option value="256M">256M (Lightweight Laptop)</option>
+            <option value="512M" selected>512M (Standard Dev Machine)</option>
+            <option value="2G">2G (Heavy Local Testing)</option>
+            <option value="4G">4G (Dedicated Server)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="generatedConfig" class="code-box"></div>
+    </section>
+
+    <!-- TAB 3: TROUBLESHOOTING -->
+    <section id="troubleshoot" class="panel">
+      <h2>Common MySQL Setup Errors & Fixes</h2>
+
+      <div class="error-card">
+        <div class="error-title">'mysql' is not recognized as an internal or external command</div>
+        <div class="fix-text">
+          <strong>Fix:</strong> MySQL's <code>bin</code> folder is missing from your System <code>PATH</code>. Add <code>C:\Program Files\MySQL\MySQL Server 8.0\bin</code> to System Environment Variables and reopen PowerShell/CMD.
+        </div>
+      </div>
+
+      <div class="error-card">
+        <div class="error-title">ERROR 2002 (HY000): Can't connect to local MySQL server through socket / localhost</div>
+        <div class="fix-text">
+          <strong>Fix:</strong> The <code>mysqld</code> background service is stopped. Run <code>net start MySQL80</code> (Windows Admin), <code>brew services start mysql</code> (macOS), or <code>sudo systemctl start mysql</code> (Linux).
+        </div>
+      </div>
+
+      <div class="error-card">
+        <div class="error-title">ERROR 1045 (28000): Access denied for user 'root'@'localhost'</div>
+        <div class="fix-text">
+          <strong>Fix:</strong> Incorrect password, or on Ubuntu Linux <code>root</code> uses <code>auth_socket</code>. Run <code>sudo mysql</code> on Ubuntu and create a password-authenticated developer account with <code>CREATE USER 'dev'@'localhost' IDENTIFIED BY '...'</code>.
+        </div>
+      </div>
+
+      <div class="error-card">
+        <div class="error-title">Port 3306 already in use / Bind failed</div>
+        <div class="fix-text">
+          <strong>Fix:</strong> Another database instance (like XAMPP MySQL or MariaDB) is bound to 3306. Stop the conflicting service or assign port <code>3307</code> in <code>my.ini</code> / Docker <code>-p 3307:3306</code>.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchTab(e, id) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    }
+
+    const osGuides = {
+      windows: `# WINDOWS 10/11 INSTALLATION STEPS
+1. Download MySQL Installer MSI: https://dev.mysql.com/downloads/installer/
+2. Select Custom -> MySQL Server 8.x + MySQL Workbench + MySQL Shell
+3. Keep TCP/IP Port: 3306 & Windows Service: MySQL80 checked
+4. Add bin directory to System PATH:
+   C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin
+
+# Verify & Manage Service in PowerShell (Admin):
+mysql --version
+net start MySQL80
+mysql -u root -p`,
+
+      macos: `# MACOS INSTALLATION VIA HOMEBREW
+brew update
+brew install mysql
+
+# Start MySQL daemon now and automatically on login:
+brew services start mysql
+
+# Secure your installation (set root password, drop test db):
+mysql_secure_installation
+
+# Connect to MySQL CLI:
+mysql -u root -p`,
+
+      linux: `# UBUNTU / DEBIAN APT INSTALLATION
+sudo apt update
+sudo apt install mysql-server -y
+
+# Verify systemd service status:
+sudo systemctl status mysql
+
+# Run security hardening script:
+sudo mysql_secure_installation
+
+# Log in via auth_socket & create a developer account:
+sudo mysql`,
+
+      docker: `# ISOLATED DOCKER CONTAINER SETUP (ZERO HOST POLLUTION)
+docker run -d \\
+  --name mysql8-dev \\
+  -e MYSQL_ROOT_PASSWORD=RootSuperSecretPassword!2026 \\
+  -e MYSQL_DATABASE=setup_verification_db \\
+  -p 3306:3306 \\
+  -v mysql8_data:/var/lib/mysql \\
+  mysql:8.4 \\
+  --character-set-server=utf8mb4 \\
+  --collation-server=utf8mb4_unicode_ci
+
+# Connect to containerized MySQL CLI:
+docker exec -it mysql8-dev mysql -u root -p`
+    };
+
+    function showOS(e, osKey) {
+      document.querySelectorAll('.os-grid .btn').forEach(b => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById('osSteps').textContent = osGuides[osKey];
+    }
+
+    function updateConfig() {
+      const port = document.getElementById('cfgPort').value || 3306;
+      const bind = document.getElementById('cfgBind').value;
+      const pool = document.getElementById('cfgPool').value;
+
+      document.getElementById('generatedConfig').textContent = `[mysqld]
+port = ${port}
+bind-address = ${bind}
+
+# Enforce full 4-byte UTF-8 (Emojis & Multilingual Support)
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+# Engine & Memory Allocation
+default-storage-engine = InnoDB
+innodb_buffer_pool_size = ${pool}
+
+# Strict Mode (Prevent silent data truncation)
+sql_mode = STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+
+[client]
+default-character-set = utf8mb4`;
+    }
+
+    // Initialize defaults
+    document.getElementById('osSteps').textContent = osGuides.windows;
+    updateConfig();
+  </script>
+</body>
+</html>

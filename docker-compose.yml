@@ -1,0 +1,35 @@
+# =====================================================================
+# DAY 4: ISOLATED MYSQL 8 DEVELOPMENT STACK (DOCKER COMPOSE)
+# Usage:
+#   docker compose up -d
+#   docker compose exec db mysql -u root -p
+# =====================================================================
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: day4_mysql8_server
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: RootSuperSecretPassword!2026
+      MYSQL_DATABASE: setup_verification_db
+      MYSQL_USER: app_developer
+      MYSQL_PASSWORD: DevSecurePass#2026
+    ports:
+      - "3306:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=caching_sha2_password
+    volumes:
+      - mysql8_dev_data:/var/lib/mysql
+      - ./setup_and_security.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pRootSuperSecretPassword!2026"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql8_dev_data:
+    driver: local
